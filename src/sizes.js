@@ -21,16 +21,18 @@ window.VaultSizes = (() => {
    dimensions: [
     ['허리단면',220,52,380,52,300,25], ['엉덩이단면',230,135,370,135,300,169],
     ['허벅지단면',222,245,285,245,120,260], ['밑위',403,75,403,225,485,155],
-    ['안쪽기장',300,235,300,478,460,355], ['밑단단면',220,500,285,500,252,525],
+    ['안쪽기장',300,235,300,478,460,355,'300,355 388,355',true], ['밑단단면',220,500,285,500,252,525],
     ['총장',195,70,195,480,95,145],
    ],
   },
   shoes: {
-   shape: '<path d="M160 70Q200 25 240 70Q277 125 255 225L245 350Q200 380 155 350L145 225Q123 125 160 70Z"/><path class="size-insole" d="M172 88Q200 55 228 88Q252 140 235 224L230 332Q200 350 170 332L165 224Q148 140 172 88Z"/><path d="M335 270Q362 282 390 263L412 302Q467 313 535 335Q557 342 557 361V380H330V319Z"/><path class="size-shoe-sole" d="M331 365H556"/>',
+   shape: '<path d="M160 70Q200 25 240 70Q277 125 255 225L245 350Q200 380 155 350L145 225Q123 125 160 70Z"/><path class="size-insole" d="M172 88Q200 55 228 88Q252 140 235 224L230 332Q200 350 170 332L165 224Q148 140 172 88Z"/><g transform="translate(0 100)"><path d="M335 270Q362 282 390 263L412 302Q467 313 535 335Q557 342 557 361V380H330V319Z"/><path class="size-shoe-sole" d="M331 365H556"/></g>',
    dimensions: [
-    ['아웃솔길이',115,66,115,355,65,160], ['아웃솔너비',140,190,260,190,205,218],
-    ['인솔길이',200,87,200,331,355,90], ['인솔너비',169,257,231,257,210,290],
-    ['굽높이',575,319,575,380,490,437],
+    ['아웃솔길이',115,66,115,355,115,414,'115,363 115,394'],
+    ['아웃솔너비',140,190,260,190,411,195,'268,190 339,190'],
+    ['인솔길이',200,87,200,331,411,40,'200,79 200,45 339,45',true],
+    ['인솔너비',167,257,233,257,411,262,'241,257 339,257',true],
+    ['굽높이',575,419,575,480,490,525,'575,488 575,525 562,525'],
    ],
   },
  };
@@ -124,12 +126,18 @@ window.VaultSizes = (() => {
    detailDiagram.dataset.category = selectedCategory;
    const defs = svgEl('defs');
    defs.innerHTML = '<marker id="size-dimension-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 7 3.5 0 7Z"/></marker>';
+   if (selectedCategory !== 'top') {
+    const marker = defs.firstElementChild.cloneNode(true);
+    marker.id = 'size-dimension-accent-arrow';
+    defs.append(marker);
+   }
    const garment = svgEl('g', { class: 'size-garment' });
    garment.innerHTML = view.shape;
    detailDiagram.append(defs, garment);
-   for (const [label,x1,y1,x2,y2,tx,ty] of view.dimensions) {
-    const group = svgEl('g', { class: 'size-dimension' });
+   for (const [label,x1,y1,x2,y2,tx,ty,leader,accent] of view.dimensions) {
+    const group = svgEl('g', { class: accent ? 'size-dimension is-accented' : 'size-dimension' });
     group.append(svgEl('title'), svgEl('line', { x1,y1,x2,y2, class: 'size-dimension-line' }));
+    if (leader) group.append(svgEl('polyline', { points: leader, class: 'size-dimension-leader' }));
     const width = Math.max(144, label.length * 24 + 20), x = Math.max(width / 2 + 6, Math.min(600 - width / 2 - 6, tx));
     group.append(svgEl('rect', { x: x-width/2, y: ty-20, width, height: 49, rx: 5 }));
     const caption = svgEl('text', { x, y: ty, 'text-anchor': 'middle', class: 'size-dimension-label' });

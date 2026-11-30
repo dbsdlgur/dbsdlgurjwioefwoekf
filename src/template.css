@@ -412,6 +412,14 @@ button.toggle[aria-pressed=true]{background:var(--ink);border-color:var(--ink);c
 .size-dimension rect{fill:var(--surface);fill-opacity:.94;stroke:var(--line);stroke-width:1}
 .size-dimension-label{font-size:22px;fill:var(--muted)}
 .size-dimension-value{font-size:24px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
+.size-detail-body{--size-dimension-accent:#64358c}
+#size-dimension-accent-arrow path{fill:var(--size-dimension-accent)}
+.size-dimension{--dimension-ink:var(--brand)}
+.size-dimension.is-accented{--dimension-ink:var(--size-dimension-accent)}
+.size-dimension.is-accented .size-dimension-line{stroke:var(--dimension-ink);marker-start:url(#size-dimension-accent-arrow);marker-end:url(#size-dimension-accent-arrow)}
+.size-dimension-leader{fill:none;stroke:var(--dimension-ink);stroke-width:1.75;stroke-dasharray:4 3}
+.size-dimension:has(>.size-dimension-leader) rect{fill-opacity:1}
+.size-dimension:has(>.size-dimension-leader) .size-dimension-label{fill:var(--dimension-ink)}
 @media(max-width:900px){.size-layout.is-detail{grid-template-columns:minmax(0,1fr)}}
 
 /* ── 작은 휴대폰(≤400px): 모바일 규칙에 더해 내용 폭을 되찾는다 ──
